@@ -1,10 +1,10 @@
-# Labomajara â€” Gestion d'un laboratoire (Projet 01)
+# Labomajara : Gestion d'un laboratoire (Projet 01)
 
 Application web **Laravel MVC** developpee dans le cadre du module **Programmation PHP et Framework** (3IIR â€” G16, EMSI Rabat, 2026-2027), encadree par **Pr. Mohammed Ouadoud**.
 
 ## Equipe (Groupe 1)
 - **Taha El Marzouqy** (`CrimsonUnicor`)
-- **Saad Kahhach** (`msk918574-arch`)
+- **Mohammed Saad Kahhach** (`msk918574-arch`)
 - *(Membre 3 â€” a completer)*
 - *(Membre 4 â€” a completer)*
 

@@ -3,11 +3,7 @@
 @section('title', 'Tableau de bord - Gestion Laboratoire')
 
 @section('content')
-    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
-        <div>
-            <h1 class="h3 fw-bold mb-1">Tableau de bord</h1>
-            <p class="text-muted mb-0">Suivi des patients, demandes d'analyses, prelevements, resultats et facturation.</p>
-        </div>
+    <div class="d-flex flex-wrap justify-content-end align-items-center mb-4 gap-2">
         <div class="d-flex gap-2">
             <a href="{{ route('patients.create') }}" class="btn btn-outline-primary btn-sm">+ Patient</a>
             <a href="{{ route('demandes.create') }}" class="btn btn-primary btn-sm">+ Nouvelle demande</a>

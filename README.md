@@ -1,59 +1,61 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Labomajara â€” Gestion d'un laboratoire (Projet 01)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Application web **Laravel MVC** developpee dans le cadre du module **Programmation PHP et Framework** (3IIR â€” G16, EMSI Rabat, 2026-2027), encadree par **Pr. Mohammed Ouadoud**.
 
-## About Laravel
+## Equipe (Groupe 1)
+- **Taha El Marzouqy** (`CrimsonUnicor`)
+- **Saad Kahhach** (`msk918574-arch`)
+- *(Membre 3 â€” a completer)*
+- *(Membre 4 â€” a completer)*
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fonctionnalites
+- **Tableau de bord** : indicateurs globaux (patients, medecins, demandes, factures) et dernieres demandes.
+- **Patients, Medecins, Analyses** : operations CRUD completes avec validation Laravel (`$request->validate()`), messages flash et confirmation JS avant suppression.
+- **Demandes d'analyses & Details** : selection multi-analyses avec calcul JS du total estime et **generation automatique de la facture**.
+- **Prelevements & Resultats** : suivi par detail d'analyse avec mise a jour automatique du statut de la demande.
+- **Factures & Paiements** : historique des paiements, calcul du reste a payer et mise a jour automatique du statut (`Non payee`, `Partielle`, `Payee`).
+- **API REST JSON** : endpoints simples sous `/api/*` (`patients`, `analyses`, `demandes`, `factures`).
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Modele logique de donnees (9 tables)
+`patients`, `medecins`, `analyses`, `demandes_analyses`, `details_demandes`, `prelevements`, `resultats`, `factures`, `paiements`.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Technologies utilisees
+- **Back-end** : PHP 8.2+, Laravel 12 (MVC, Eloquent ORM, Migrations, Seeders, Validation, Protection CSRF)
+- **Base de donnees** : MySQL / MariaDB
+- **Front-end** : HTML5, Blade, CSS3 / Bootstrap 5 (responsive), JavaScript natif
+- **Versioning** : Git & GitHub
 
-## Learning Laravel
+## Installation locale (Windows / XAMPP)
+1. Cloner le depot :
+   ```bash
+   git clone https://github.com/msk918574-arch/php-laboratoir-project-.git
+   cd php-laboratoir-project-
+   ```
+2. Installer les dependances PHP :
+   ```bash
+   composer install
+   ```
+3. Configurer l'environnement :
+   ```bash
+   copy .env.example .env
+   php artisan key:generate
+   ```
+   Modifier ensuite `.env` selon votre configuration MySQL locale (`DB_PORT=3306` par defaut ou `3307`, `DB_DATABASE=gestion_laboratoire`).
+4. Creer la base vide `gestion_laboratoire` dans MySQL / phpMyAdmin, puis executer les migrations et donnees de test :
+   ```bash
+   php artisan migrate --seed
+   ```
+5. Lancer le serveur de developpement :
+   ```bash
+   php artisan serve
+   ```
+   Ouvrir ensuite `http://127.0.0.1:8000`.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
-
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Endpoints API REST
+- `GET /api/patients` â€” Liste des patients
+- `GET /api/patients/{id}` â€” Detail d'un patient et ses demandes
+- `POST /api/patients` â€” Ajouter un patient (JSON)
+- `DELETE /api/patients/{id}` â€” Supprimer un patient
+- `GET /api/analyses` â€” Catalogue des analyses
+- `GET /api/demandes` â€” Demandes avec patient, medecin, details et facture
+- `GET /api/factures` â€” Factures avec paiements

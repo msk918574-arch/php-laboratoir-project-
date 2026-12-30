@@ -6,7 +6,7 @@ Application web **Laravel MVC** developpee dans le cadre du module **Programmati
 - **Taha El Marzouqy** (`CrimsonUnicor`)
 - **Mohammed Saad Kahhach** (`msk918574-arch`)
 - **Jad Rkibia**(`JJDDRRKK`)
-- **Aamr El Aam**(`MikeKujo`)*
+- **Aamr El Aam**(`MikeKujo`)
 
 ## Fonctionnalites
 - **Tableau de bord** : indicateurs globaux (patients, medecins, demandes, factures) et dernieres demandes.

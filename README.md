@@ -5,8 +5,8 @@ Application web **Laravel MVC** developpee dans le cadre du module **Programmati
 ## Equipe (Groupe 1)
 - **Taha El Marzouqy** (`CrimsonUnicor`)
 - **Mohammed Saad Kahhach** (`msk918574-arch`)
-- *(Membre 3 â€” a completer)*
-- *(Membre 4 â€” a completer)*
+- **Jad Rkibia**(`JJDDRRKK`)
+- **Aamr El Aam**(`MikeKujo`)*
 
 ## Fonctionnalites
 - **Tableau de bord** : indicateurs globaux (patients, medecins, demandes, factures) et dernieres demandes.
@@ -52,10 +52,10 @@ Application web **Laravel MVC** developpee dans le cadre du module **Programmati
    Ouvrir ensuite `http://127.0.0.1:8000`.
 
 ## Endpoints API REST
-- `GET /api/patients` â€” Liste des patients
-- `GET /api/patients/{id}` â€” Detail d'un patient et ses demandes
-- `POST /api/patients` â€” Ajouter un patient (JSON)
-- `DELETE /api/patients/{id}` â€” Supprimer un patient
-- `GET /api/analyses` â€” Catalogue des analyses
-- `GET /api/demandes` â€” Demandes avec patient, medecin, details et facture
-- `GET /api/factures` â€” Factures avec paiements
+- `GET /api/patients` : Liste des patients
+- `GET /api/patients/{id}` : Detail d'un patient et ses demandes
+- `POST /api/patients` : Ajouter un patient (JSON)
+- `DELETE /api/patients/{id}` : Supprimer un patient
+- `GET /api/analyses` : Catalogue des analyses
+- `GET /api/demandes` : Demandes avec patient, medecin, details et facture
+- `GET /api/factures` : Factures avec paiements
